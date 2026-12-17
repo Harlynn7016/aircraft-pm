@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Model &amp; business case{% endblock %}
+{% block heading %}Model performance &amp; business case{% endblock %}
+{% block subheading %}All figures are computed on engines the models never saw during training.{% endblock %}
+{% block body %}
+<section class="kpis">
+  <div class="kpi"><span>Best RUL model</span><strong id="m-best" class="small-text">–</strong></div>
+  <div class="kpi"><span>RUL RMSE (last cycle)</span><strong id="m-rmse">–</strong><em>cycles</em></div>
+  <div class="kpi"><span>RUL R²</span><strong id="m-r2">–</strong></div>
+  <div class="kpi"><span>Failure AUC</span><strong id="m-auc">–</strong></div>
+  <div class="kpi"><span>Cost saving vs reactive</span><strong id="m-save">–</strong><em>%</em></div>
+</section>
+
+<section class="grid two">
+  <div class="card"><h2>Model comparison</h2><p class="muted small">Test RMSE over every cycle of every test engine.</p><div class="chart-box short"><canvas id="c-models"></canvas></div></div>
+  <div class="card"><h2>Predicted vs actual RUL</h2><p class="muted small">One point per test engine, at its latest cycle.</p><div class="chart-box short"><canvas id="c-scatter"></canvas></div></div>
+</section>
+
+<section class="grid two">
+  <div class="card"><h2>What drives the prediction</h2><p class="muted small">Permutation importance, grouped by sensor.</p><div class="chart-box short"><canvas id="c-importance"></canvas></div></div>
+  <div class="card"><h2>Error by remaining life</h2><p class="muted small">Accuracy is best where it matters: close to failure.</p><div class="chart-box short"><canvas id="c-bucket"></canvas></div></div>
+</section>
+
+<section class="grid two">
+  <div class="card"><h2>Failure classifier (ROC)</h2><div class="chart-box short"><canvas id="c-roc"></canvas></div></div>
+  <div class="card"><h2>Classifier at threshold 0.5</h2>
+    <table class="plain" id="cm"></table>
+    <dl class="metrics" id="clf-metrics"></dl>
+  </div>
+</section>
+
+<section class="card"><h2>Business case: three maintenance strategies</h2>
+  <p class="muted small" id="econ-note"></p>
+  <div class="grid three">
+    <div><h3>Cost per 1,000 cycles (USD)</h3><div class="chart-box short"><canvas id="c-cost"></canvas></div></div>
+    <div><h3>Engine life utilised (%)</h3><div class="chart-box short"><canvas id="c-life"></canvas></div></div>
+    <div><h3>Unplanned failures</h3><div class="chart-box short"><canvas id="c-fail"></canvas></div></div>
+  </div>
+</section>
+
+<section class="card"><h2>REST API</h2>
+  <p class="muted small">Score any sensor history programmatically.</p>
+  <pre class="code">POST /api/predict
+{"history": [{"cycle": 1, "fan_speed": 2388.1, "core_speed": 9051.2, "lpc_temp": 475.3,
+              "hpc_temp": 590.4, "lpt_temp": 760.2, "hpc_pressure": 553.1, "fuel_flow": 520.4,
+              "vibration": 2.12, "oil_pressure": 62.0, "egt_margin": 55.2}, ...]}   // at least 10 cycles
+
+GET  /api/fleet          fleet summary          GET /api/engine/&lt;id&gt;   engine history + predictions
+POST /api/whatif         scenario simulation    GET /api/metrics      model + cost-study metrics
+GET  /healthz            liveness check</pre>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/model.js') }}"></script>{% endblock %}

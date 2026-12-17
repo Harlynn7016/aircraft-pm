@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Engine {{ engine_id }}{% endblock %}
+{% block heading %}Engine {{ engine_id }}{% endblock %}
+{% block subheading %}Predicted remaining useful life, failure risk and the sensors driving the alert.{% endblock %}
+{% block actions %}
+<label class="picker">Engine
+  <select id="engine-select">
+    {% for e in engine_ids %}<option value="{{ e }}" {{ 'selected' if e == engine_id }}>{{ e }}</option>{% endfor %}
+  </select>
+</label>
+{% endblock %}
+{% block body %}
+<section class="kpis">
+  <div class="kpi" id="kpi-status"><span>Status</span><strong id="e-status">–</strong></div>
+  <div class="kpi"><span>Predicted RUL</span><strong id="e-rul">–</strong><em>cycles</em></div>
+  <div class="kpi"><span>Health index</span><strong id="e-health">–</strong><em>%</em></div>
+  <div class="kpi"><span>30-cycle failure risk</span><strong id="e-prob">–</strong></div>
+  <div class="kpi"><span>Cycles flown</span><strong id="e-cycles">–</strong></div>
+</section>
+
+<section class="card reco" id="reco">
+  <div><h2>Recommendation</h2><p id="e-reco">–</p></div>
+  <div><h2>Likely component</h2><p id="e-comp">–</p></div>
+</section>
+
+<section class="grid two">
+  <div class="card"><h2>Predicted vs true remaining life</h2>
+    <p class="muted small">True RUL is known only because the data is simulated.</p>
+    <div class="chart-box"><canvas id="c-rul"></canvas></div></div>
+  <div class="card"><h2>Failure risk over time</h2>
+    <p class="muted small">Probability of failing within 30 cycles.</p>
+    <div class="chart-box"><canvas id="c-prob"></canvas></div></div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <div class="table-tools"><h2>Sensor trend</h2>
+      <select id="sensor-select" aria-label="Sensor"></select></div>
+    <div class="chart-box"><canvas id="c-sensor"></canvas></div>
+  </div>
+  <div class="card"><h2>Biggest sensor shifts from baseline</h2>
+    <p class="muted small">Measured against this engine's own first {{ 10 }} cycles, in noise standard deviations.</p>
+    <table class="plain" id="drivers"><thead><tr><th>Sensor</th><th>Shift</th><th>Sigma</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.ENGINE_ID = {{ engine_id }};</script>
+<script src="{{ url_for('static', filename='js/engine.js') }}"></script>
+{% endblock %}

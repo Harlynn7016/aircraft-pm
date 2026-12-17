@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block heading %}{{ code }}{% endblock %}
+{% block subheading %}{{ message }}{% endblock %}
+{% block body %}
+<div class="card"><p><a class="btn" href="{{ url_for('main.dashboard') }}">Back to the fleet dashboard</a></p></div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Fleet dashboard{% endblock %}
+{% block heading %}Fleet health dashboard{% endblock %}
+{% block subheading %}Every engine is scored on its full sensor history. Click an engine to see why.{% endblock %}
+{% block body %}
+<section class="kpis" id="kpis">
+  <div class="kpi"><span>Engines monitored</span><strong id="k-total">–</strong></div>
+  <div class="kpi critical"><span>Critical</span><strong id="k-critical">–</strong></div>
+  <div class="kpi warning"><span>Warning</span><strong id="k-warning">–</strong></div>
+  <div class="kpi healthy"><span>Healthy</span><strong id="k-healthy">–</strong></div>
+  <div class="kpi"><span>Avg. predicted RUL</span><strong id="k-rul">–</strong><em>cycles</em></div>
+</section>
+
+<section class="grid two">
+  <div class="card"><h2>Status mix</h2><div class="chart-box short"><canvas id="c-status"></canvas></div></div>
+  <div class="card"><h2>Engines closest to failure</h2><div class="chart-box short"><canvas id="c-lowest"></canvas></div></div>
+</section>
+
+<section class="card">
+  <div class="table-tools">
+    <h2>All engines</h2>
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="critical">Critical</button>
+      <button class="chip" data-f="warning">Warning</button>
+      <button class="chip" data-f="healthy">Healthy</button>
+    </div>
+    <input id="search" type="search" placeholder="Search engine ID" aria-label="Search engine ID">
+  </div>
+  <div class="table-wrap">
+    <table id="fleet-table">
+      <thead><tr>
+        <th data-k="engine_id">Engine</th><th data-k="cycles">Cycles flown</th>
+        <th data-k="predicted_rul">Predicted RUL</th><th data-k="health_index">Health</th>
+        <th data-k="failure_probability">30-cycle failure risk</th><th data-k="status">Status</th><th>Likely component</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="muted" id="empty" hidden>No engines match.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

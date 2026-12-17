@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}APMS{% endblock %} · Aircraft Predictive Maintenance</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f6fed' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+      <div><strong>APMS</strong><span>Predictive Maintenance</span></div>
+    </div>
+    <nav>
+      <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if page == 'dashboard' }}">Fleet dashboard</a>
+      <a href="{{ url_for('main.engine_page') }}" class="{{ 'active' if page == 'engine' }}">Engine detail</a>
+      <a href="{{ url_for('main.whatif_page') }}" class="{{ 'active' if page == 'whatif' }}">What-if simulator</a>
+      <a href="{{ url_for('main.model_page') }}" class="{{ 'active' if page == 'model' }}">Model &amp; business case</a>
+    </nav>
+    <p class="side-note">Simulated turbofan data. Models predict remaining useful life (RUL), failure risk and the degrading component.</p>
+  </aside>
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h1>{% block heading %}{% endblock %}</h1>
+        <p class="sub">{% block subheading %}{% endblock %}</p>
+      </div>
+      {% block actions %}{% endblock %}
+    </header>
+    <div id="alert" class="alert" hidden></div>
+    {% block body %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

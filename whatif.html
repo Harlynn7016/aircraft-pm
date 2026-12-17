@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}What-if simulator{% endblock %}
+{% block heading %}What-if simulator{% endblock %}
+{% block subheading %}Travel back to any point in an engine's life and inject a fault to see how the models react.{% endblock %}
+{% block body %}
+<section class="grid two">
+  <form class="card" id="whatif-form" autocomplete="off">
+    <h2>Scenario</h2>
+    <label>Engine
+      <select id="w-engine">{% for e in engine_ids %}<option value="{{ e }}">{{ e }}</option>{% endfor %}</select>
+    </label>
+    <label>Point in life: cycle <strong id="w-cycle-val">–</strong>
+      <input type="range" id="w-cycle" min="10" max="100" value="50">
+    </label>
+    <label>Injected fault
+      <select id="w-mode">
+        <option value="none">None (as observed)</option>
+        <option value="hpc">HPC degradation</option>
+        <option value="fan">Fan / bearing wear</option>
+      </select>
+    </label>
+    <label>Severity <strong id="w-sev-val">0.0</strong>
+      <input type="range" id="w-sev" min="0" max="2" step="0.1" value="0">
+    </label>
+    <p class="muted small">The fault ramps in over the last 40 cycles using the same sensor signature the models were trained on. Severity 1.0 is an end-of-life signature.</p>
+  </form>
+
+  <div class="card">
+    <h2>Model response</h2>
+    <div class="compare">
+      <div><h3>As observed</h3>
+        <div class="badge" id="b-status">–</div>
+        <dl><dt>Predicted RUL</dt><dd id="b-rul">–</dd><dt>Failure risk</dt><dd id="b-prob">–</dd></dl></div>
+      <div><h3>With injected fault</h3>
+        <div class="badge" id="s-status">–</div>
+        <dl><dt>Predicted RUL</dt><dd id="s-rul">–</dd><dt>Failure risk</dt><dd id="s-prob">–</dd>
+        <dt>Likely component</dt><dd id="s-comp">–</dd></dl></div>
+    </div>
+    <p id="s-reco" class="reco-line">–</p>
+  </div>
+</section>
+
+<section class="card">
+  <div class="table-tools"><h2>Sensor view (last 60 cycles)</h2><select id="w-sensor" aria-label="Sensor"></select></div>
+  <div class="chart-box"><canvas id="c-whatif"></canvas></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/whatif.js') }}"></script>{% endblock %}

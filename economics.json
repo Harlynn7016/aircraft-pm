@@ -1,0 +1,115 @@
+{
+  "policies": [
+    {
+      "policy": "Reactive (run to failure)",
+      "unplanned_failures": 100,
+      "life_utilisation_pct": 100.0,
+      "total_cost_musd": 75.0,
+      "cost_per_1000_cycles_usd": 3407851.6902944385,
+      "mean_cycles_flown": 220.08
+    },
+    {
+      "policy": "Scheduled (every 130 cycles)",
+      "unplanned_failures": 2,
+      "life_utilisation_pct": 61.28837398351919,
+      "total_cost_musd": 16.2,
+      "cost_per_1000_cycles_usd": 1246153.8461538462,
+      "mean_cycles_flown": 130.0
+    },
+    {
+      "policy": "Predictive (ML)",
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 87.41856313344825,
+      "total_cost_musd": 15.0,
+      "cost_per_1000_cycles_usd": 776477.896262553,
+      "mean_cycles_flown": 193.18
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 10,
+      "unplanned_failures": 2,
+      "life_utilisation_pct": 96.63366968633824,
+      "cost_per_1000_cycles_usd": 761206.6535100085
+    },
+    {
+      "threshold": 15,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 94.26627016240545,
+      "cost_per_1000_cycles_usd": 722265.0231124808
+    },
+    {
+      "threshold": 20,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 92.03726183904061,
+      "cost_per_1000_cycles_usd": 739171.1427585867
+    },
+    {
+      "threshold": 25,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 89.71829577018225,
+      "cost_per_1000_cycles_usd": 757269.789983845
+    },
+    {
+      "threshold": 30,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 87.41856313344825,
+      "cost_per_1000_cycles_usd": 776477.896262553
+    },
+    {
+      "threshold": 35,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 85.00668319655487,
+      "cost_per_1000_cycles_usd": 798381.9459229296
+    },
+    {
+      "threshold": 40,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 82.6538888337048,
+      "cost_per_1000_cycles_usd": 820568.9277899343
+    },
+    {
+      "threshold": 45,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 80.48412917181771,
+      "cost_per_1000_cycles_usd": 842128.901863912
+    },
+    {
+      "threshold": 50,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 77.61316911137398,
+      "cost_per_1000_cycles_usd": 872498.8366682178
+    },
+    {
+      "threshold": 55,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 75.69716469283621,
+      "cost_per_1000_cycles_usd": 894081.1825713775
+    },
+    {
+      "threshold": 60,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 72.96508996100422,
+      "cost_per_1000_cycles_usd": 925697.35867687
+    },
+    {
+      "threshold": 65,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 70.70563081651099,
+      "cost_per_1000_cycles_usd": 954380.606986066
+    },
+    {
+      "threshold": 70,
+      "unplanned_failures": 0,
+      "life_utilisation_pct": 68.01436139038944,
+      "cost_per_1000_cycles_usd": 990164.3672849693
+    }
+  ],
+  "saving_vs_reactive_pct": 77.21503261207164,
+  "saving_vs_scheduled_pct": 37.69004536164699,
+  "n_engines": 100,
+  "alert_rul": 30,
+  "alert_persistence": 3,
+  "cost_planned": 150000,
+  "cost_unplanned": 750000
+}
